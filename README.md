@@ -13,7 +13,7 @@ rsconstruct status         # show what is out of date
 rsconstruct clean outputs  # remove build artifacts
 ```
 
-Every `exercises/**/exercise.md` is rendered to HTML, PDF and DOCX under
+Every `exercises/**/exercise.md` and `kiro/**/exercise.md` is rendered to HTML, PDF and DOCX under
 `out/processor.generator.pandoc.exercises/`, and checked with `rumdl` (markdown lint) and `zspell`
 (spelling). All Python under `examples/` and `exercises/` is checked with
 `ruff`, `pylint` and `mypy`.

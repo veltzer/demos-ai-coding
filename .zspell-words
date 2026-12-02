@@ -21,6 +21,7 @@ BaseRepository
 BaseService
 Bazel
 Blazor
+Bugfix
 Buildit
 CDN
 CI
@@ -78,6 +79,7 @@ Jekyll
 Kafka
 Kata
 KeyError
+Kiro
 Kubernetes
 LINQ
 LR
@@ -147,6 +149,7 @@ TLD
 TLS
 TODO
 TODOs
+Tac
 Terratest
 Todo
 TryHackMe
@@ -177,6 +180,7 @@ backend
 backoff
 bcrypt
 biomes
+bitmask
 bool
 breakpoint
 changelog

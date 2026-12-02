@@ -9,7 +9,7 @@ reject_dot_src_dirs = true
 [analyzer.python]
 
 [processor.checker.rumdl]
-src_dirs = ["examples", "exercises", "live-demos/agents"]
+src_dirs = ["examples", "exercises", "kiro", "live-demos/agents"]
 src_files = ["CLAUDE.md", "README.md"]
 
 [processor.checker.zspell]
@@ -43,7 +43,7 @@ src_files = [".ruff.toml", ".rumdl.toml", "live-examples/08_intent_to_production
 [vars]
 # The Makefile only ever built and checked exercises/. The examples/ and
 # live-demos/ trees are demo material shown live, not published handouts.
-doc_dirs = ["exercises"]
+doc_dirs = ["exercises", "kiro"]
 
 # Everywhere Python lives in this repo. Canonical omits examples/.
 # scripts/ is listed for the day it comes back; missing dirs are skipped.
@@ -130,7 +130,7 @@ src_dirs = ["config"]
 
 # every lint suppression names a rule and says why (see the fleet's CLAUDE.md)
 [processor.checker.suppressions]
-src_dirs = [".github", "config", "examples", "exercises", "live-demos/agents", "live-examples"]
+src_dirs = [".github", "config", "examples", "exercises", "kiro", "live-demos/agents", "live-examples"]
 src_files = [".hadolint.yaml", ".yamllint.yaml", "CLAUDE.md", "README.md"]
 
 # ─── terraform ───────────────────────────────────────────────────────────────
