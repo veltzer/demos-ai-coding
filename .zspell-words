@@ -28,18 +28,21 @@ CI
 CLI
 CMake
 CORS
+CRLF
 CSRF
 CSS
 CSV
 CTF
 CV
 Claude
+Cmd
 Composability
 ConfigManager
 Ctrl
 DDoS
 DTOs
 DVWA
+Debian
 DevOps
 Django
 Dockerfile
@@ -81,6 +84,7 @@ Kata
 KeyError
 Kiro
 Kubernetes
+LF
 LINQ
 LR
 LRU
@@ -115,6 +119,7 @@ Platformer
 PlatformerGame
 PlayerPrefs
 PostgreSQL
+PowerShell
 Pre
 ProductRepository
 Prometheus
@@ -157,6 +162,7 @@ Twilio
 UI
 URL
 UX
+Ubuntu
 UserRepository
 UserService
 VE
@@ -199,6 +205,7 @@ elasticache
 erDiagram
 eval
 eventfd
+exe
 executables
 frontmatter
 functools
@@ -212,6 +219,7 @@ inlining
 js
 leaderboard
 lifecycle
+macOS
 malloc
 md
 microservices

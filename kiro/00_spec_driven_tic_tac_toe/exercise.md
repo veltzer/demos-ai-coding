@@ -50,6 +50,29 @@ The rule of this exercise: **when the code is wrong, fix the spec first.** If yo
 
 Kiro's panels and buttons move between releases. Where this exercise names a control and yours looks different, look for the nearest equivalent - the phases and the files are what matter.
 
+### Linux, macOS and Windows
+
+The exercise is the same on all three systems. Kiro, its panes, the spec workflow and the files under `.kiro/` do not differ, and neither does any `git` command. What differs is how the tools are installed and a handful of terminal commands.
+
+Install the prerequisites:
+
+- **Linux:** install Kiro from the package on <https://kiro.dev>. Python and git come from your package manager (`sudo apt install python3 python3-venv git` on Debian and Ubuntu).
+- **macOS:** download the Kiro `.dmg` that matches your processor (Apple silicon or Intel) and drag Kiro to **Applications**. Install git with `xcode-select --install`. The Python that comes with those tools can be older than 3.10, so check with `python3 --version` and, if it is, install a current one with `brew install python` or from <https://www.python.org>.
+- **Windows:** run the Kiro installer (`.exe`). Install Python from <https://www.python.org> and tick **Add python.exe to PATH** in the installer. Install git from <https://git-scm.com> or with `winget install Git.Git`. Open a new terminal afterwards so that it sees both.
+
+Type the commands in Kiro's own terminal (**Terminal > New Terminal**). It opens in the project folder, with `bash` or `zsh` on Linux and macOS and PowerShell on Windows. The commands in this exercise are written for a Linux shell. The leading `$` is the prompt, not something you type. Where a command is different on your system, the exercise says so at that step. All of the differences in one place:
+
+| What                             | Linux                       | macOS                       | Windows (PowerShell)         |
+| -------------------------------- | --------------------------- | --------------------------- | ---------------------------- |
+| Create the environment           | `python -m venv .venv`      | `python3 -m venv .venv`     | `py -m venv .venv`           |
+| Activate the environment         | `source .venv/bin/activate` | `source .venv/bin/activate` | `.venv\Scripts\Activate.ps1` |
+| End of input at a prompt         | Ctrl-D                      | Ctrl-D (not Cmd-D)          | Ctrl-Z, then Enter           |
+| Search files for a pattern       | `grep -nE`                  | `grep -nE`                  | `Select-String`              |
+| Exit status of the last program  | `echo $?`                   | `echo $?`                   | `echo $LASTEXITCODE`         |
+| Modifier key in Kiro's shortcuts | Ctrl                        | Cmd                         | Ctrl                         |
+
+Once the environment is activated, `python` and `pytest` mean the same thing on all three systems, which is why every later command in the exercise is written only once.
+
 ---
 
 ## Part 1: Project Setup and Steering
@@ -57,6 +80,8 @@ Kiro's panels and buttons move between releases. Where this exercise names a con
 Nothing is generated in this part. You prepare the ground that every later phase stands on: an empty repository, a Python environment, and the steering files that tell Kiro how this project is built.
 
 ### Exercise 1.1: Create the project
+
+On Linux:
 
 ```bash
 $ mkdir tictactoe
@@ -67,6 +92,36 @@ $ source .venv/bin/activate
 $ pip install pytest hypothesis
 ```
 
+On macOS the interpreter is called `python3` until the environment is active. After that, `python` works:
+
+```bash
+$ mkdir tictactoe
+$ cd tictactoe
+$ git init
+$ python3 -m venv .venv
+$ source .venv/bin/activate
+$ pip install pytest hypothesis
+```
+
+On Windows, in PowerShell:
+
+```powershell
+PS> mkdir tictactoe
+PS> cd tictactoe
+PS> git init
+PS> py -m venv .venv
+PS> .venv\Scripts\Activate.ps1
+PS> pip install pytest hypothesis
+```
+
+If PowerShell answers the activation line with "running scripts is disabled on this system", allow scripts for your own user once and activate again:
+
+```powershell
+PS> Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+On every system the prompt now starts with `(.venv)`. A new terminal does not inherit that: activate the environment again in every terminal you open, including the one inside Kiro, before running `python` or `pytest`.
+
 Create a `.gitignore` so that the environment and the caches stay out of the history:
 
 ```txt
@@ -75,6 +130,8 @@ __pycache__/
 .pytest_cache/
 .hypothesis/
 ```
+
+On Windows, `git add` may warn that "LF will be replaced by CRLF". That is git translating line endings for you, and it is harmless here.
 
 Commit it, then open the folder in Kiro (**File > Open Folder**). Check that the Kiro pane shows a **Specs** section and a **Steering** section, both empty.
 
@@ -106,6 +163,8 @@ Do this step by step:
       The command-line interface is a separate module that calls it.
     - Every acceptance criterion has at least one test.
     ```
+
+   Kiro runs commands on your behalf, and on Windows they have to be PowerShell commands. If you see it try `source .venv/bin/activate` or `grep` there, add a line that says so: "Development is on Windows. Commands run in PowerShell, with the environment in `.venv` activated by `.venv\Scripts\Activate.ps1`."
 
 1. Write `product.md`. Two or three sentences are enough: what the program is, who uses it, and what it is not (no network play, no graphics).
 
@@ -206,6 +265,8 @@ A game of tic tac toe needs more decisions than its rules suggest. Go through th
 | How is "another game" offered, and which answers count as yes?  |                           |
 | Who moves first in the second game?                             |                           |
 | How does the program end, and with which exit status?           |                           |
+
+End of input is Ctrl-D on Linux and macOS. On Windows it is Ctrl-Z followed by Enter. The requirement should speak of "end of input" and not name a key, so that it is true on every system.
 
 An empty cell in the second column means the agent will decide that behavior on its own, during implementation, without telling you. Keep the filled-in table - it goes into your notes.
 
@@ -425,8 +486,16 @@ Do these four checks for the task you just ran:
 1. **Check it against steering.** Type hints on every function? No `print` or `input` in the rules module?
 
     ```bash
-    $ grep -n "print(\|input(" tictactoe/*.py
+    $ grep -nE "print\(|input\(" tictactoe/*.py
     ```
+
+   On Windows, in PowerShell:
+
+    ```powershell
+    PS> Select-String -Path tictactoe\*.py -Pattern 'print\(|input\('
+    ```
+
+   The rules module must not appear in the output. The command-line module will.
 
 1. **Run the tests yourself.** Do not rely on the agent saying they pass:
 
@@ -462,7 +531,7 @@ At some point a task will produce something you do not want. Before you type a c
 | The code works but is structured badly                   | `design.md`, then tasks                  |
 | The code breaks a rule that applies to every feature     | Steering                                 |
 
-Then act on it in that order: discard the bad result (`git restore .` and `git clean -fd` bring you back to the last commit), change the document where the fix belongs, let Kiro bring the later documents in line, and run the task again.
+Then act on it in that order: discard the bad result (`git restore .` and `git clean -fd` bring you back to the last commit, on every system), change the document where the fix belongs, let Kiro bring the later documents in line, and run the task again.
 
 Write down each case you hit and which row it was.
 
@@ -568,7 +637,7 @@ The third section is the one people skip, and the one that prevents a fix from b
 
 ### Exercise 8.1: Find or plant a bug
 
-Try hard to break your game first: paste a long line of input, press Ctrl-D at the prompt, enter ` 5 ` with spaces around it, enter `5.0`, choose to play again twenty times. If you find a real defect, use it.
+Try hard to break your game first: paste a long line of input, press Ctrl-D at the prompt (Ctrl-Z and then Enter on Windows), enter ` 5 ` with spaces around it, enter `5.0`, choose to play again twenty times. If you find a real defect, use it.
 
 If the game survives, plant one. Have a neighbor edit your code so that the anti-diagonal (cells 3, 5, 7) no longer counts as a win, without telling you which line they changed.
 
@@ -601,7 +670,7 @@ If the game survives, plant one. Have a neighbor edit your code so that the anti
 
 1. **Quick Spec.** Start a scratch project and build the same game with the Quick Spec workflow, which writes all three files in one pass without approval gates. Compare its `requirements.md` with the one you reviewed by hand. What did your reviews add?
 1. **Design-First.** Start a spec with the Design-First workflow and give it a design decision as the input: "the board is a single integer bitmask per player". Look at how the requirements are derived from the design.
-1. **A hook.** Add an agent hook under `.kiro/hooks/` that runs `python -m pytest -q` after every spec task. Now a task cannot finish quietly with red tests.
+1. **A hook.** Add an agent hook under `.kiro/hooks/` that runs `python -m pytest -q` after every spec task. Now a task cannot finish quietly with red tests. Written like this, with `python -m` and no path into `.venv`, the same hook works on Linux, macOS and Windows.
 1. **A bigger board.** Add a requirement for an N x N board where N in a row wins. Before asking for it, predict which parts of `design.md` will change. Then check your prediction against the diff.
 
 ## Reflection Questions
