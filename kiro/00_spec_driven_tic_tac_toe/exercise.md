@@ -58,18 +58,20 @@ Install the prerequisites:
 
 - **Linux:** install Kiro from the package on <https://kiro.dev>. Python and git come from your package manager (`sudo apt install python3 python3-venv git` on Debian and Ubuntu).
 - **macOS:** download the Kiro `.dmg` that matches your processor (Apple silicon or Intel) and drag Kiro to **Applications**. Install git with `xcode-select --install`. The Python that comes with those tools can be older than 3.10, so check with `python3 --version` and, if it is, install a current one with `brew install python` or from <https://www.python.org>.
-- **Windows:** run the Kiro installer (`.exe`). Install Python from <https://www.python.org> and tick **Add python.exe to PATH** in the installer. Install git from <https://git-scm.com> or with `winget install Git.Git`. Open a new terminal afterwards so that it sees both. Git for Windows also installs **Git Bash**, a `bash` shell for Windows, so you have two shells to choose from: PowerShell and Git Bash. The exercise gives the commands for both. Pick one and stay with it.
+- **Windows:** run the Kiro installer (`.exe`). Install Python from <https://www.python.org> and tick **Add python.exe to PATH** in the installer. Install git from <https://git-scm.com> or with `winget install Git.Git`. Open a new terminal afterwards so that it sees both. Git for Windows also installs **Git Bash**, a `bash` shell for Windows, so you have three shells to choose from: PowerShell, the classic Command Prompt (`cmd`) and Git Bash. The exercise gives the commands for all three. Pick one and stay with it.
 
-Type the commands in Kiro's own terminal (**Terminal > New Terminal**). It opens in the project folder, with `bash` or `zsh` on Linux and macOS and PowerShell on Windows. To get Git Bash there instead, open the menu on the arrow next to the **+** of the terminal panel and choose **Git Bash**. The commands in this exercise are written for a Linux shell. The leading `$` is the prompt, not something you type. Where a command is different on your system, the exercise says so at that step. All of the differences in one place:
+Type the commands in Kiro's own terminal (**Terminal > New Terminal**). It opens in the project folder, with `bash` or `zsh` on Linux and macOS and PowerShell on Windows. To get another shell there instead, open the menu on the arrow next to the **+** of the terminal panel and choose **Command Prompt** or **Git Bash**. The commands in this exercise are written for a Linux shell. The leading `$` is the prompt, not something you type. Where a command is different on your system, the exercise says so at that step. All of the differences in one place:
 
-| What                             | Linux                       | macOS                       | Windows (PowerShell)         | Windows (Git Bash)              |
-| -------------------------------- | --------------------------- | --------------------------- | ---------------------------- | ------------------------------- |
-| Create the environment           | `python -m venv .venv`      | `python3 -m venv .venv`     | `py -m venv .venv`           | `py -m venv .venv`              |
-| Activate the environment         | `source .venv/bin/activate` | `source .venv/bin/activate` | `.venv\Scripts\Activate.ps1` | `source .venv/Scripts/activate` |
-| End of input at a prompt         | Ctrl-D                      | Ctrl-D (not Cmd-D)          | Ctrl-Z, then Enter           | Ctrl-Z, then Enter              |
-| Search files for a pattern       | `grep -nE`                  | `grep -nE`                  | `Select-String`              | `grep -nE`                      |
-| Exit status of the last program  | `echo $?`                   | `echo $?`                   | `echo $LASTEXITCODE`         | `echo $?`                       |
-| Modifier key in Kiro's shortcuts | Ctrl                        | Cmd                         | Ctrl                         | Ctrl                            |
+- **Create the environment:** `python -m venv .venv` on Linux, `python3 -m venv .venv` on macOS, `py -m venv .venv` in every Windows shell.
+- **Activate the environment:**
+    - Linux and macOS: `source .venv/bin/activate`
+    - Windows, PowerShell: `.venv\Scripts\Activate.ps1`
+    - Windows, cmd: `.venv\Scripts\activate.bat`
+    - Windows, Git Bash: `source .venv/Scripts/activate`
+- **End of input at a prompt:** Ctrl-D on Linux and macOS (not Cmd-D), Ctrl-Z and then Enter in every Windows shell.
+- **Search files for a pattern:** `grep -nE` on Linux, on macOS and in Git Bash, `Select-String` in PowerShell, `findstr /n` in cmd.
+- **Exit status of the last program:** `echo $?` on Linux, on macOS and in Git Bash, `echo $LASTEXITCODE` in PowerShell, `echo %ERRORLEVEL%` in cmd.
+- **Modifier key in Kiro's shortcuts:** Cmd on macOS, Ctrl everywhere else.
 
 Once the environment is activated, `python` and `pytest` mean the same thing on all three systems, which is why every later command in the exercise is written only once.
 
@@ -118,6 +120,17 @@ If PowerShell answers the activation line with "running scripts is disabled on t
 
 ```powershell
 PS> Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+On Windows, in the Command Prompt (`cmd`). The prompt there shows the current folder, like `C:\Users\you>`. Only the activation line differs from PowerShell, and it needs no permission to run:
+
+```bat
+> mkdir tictactoe
+> cd tictactoe
+> git init
+> py -m venv .venv
+> .venv\Scripts\activate.bat
+> pip install pytest hypothesis
 ```
 
 On Windows, in Git Bash. Only two lines differ from Linux: the interpreter is started with `py`, and the activation script is in `Scripts`, not in `bin`:
@@ -279,7 +292,7 @@ A game of tic tac toe needs more decisions than its rules suggest. Go through th
 | Who moves first in the second game?                             |                           |
 | How does the program end, and with which exit status?           |                           |
 
-End of input is Ctrl-D on Linux and macOS. On Windows it is Ctrl-Z followed by Enter, in PowerShell and in Git Bash alike, because the key is read by Python for Windows and not by the shell. The requirement should speak of "end of input" and not name a key, so that it is true on every system.
+End of input is Ctrl-D on Linux and macOS. On Windows it is Ctrl-Z followed by Enter, in all three Windows shells, because the key is read by Python for Windows and not by the shell. The requirement should speak of "end of input" and not name a key, so that it is true on every system.
 
 An empty cell in the second column means the agent will decide that behavior on its own, during implementation, without telling you. Keep the filled-in table - it goes into your notes.
 
@@ -506,6 +519,12 @@ Do these four checks for the task you just ran:
 
     ```powershell
     PS> Select-String -Path tictactoe\*.py -Pattern 'print\(|input\('
+    ```
+
+   In the Command Prompt, `findstr` does the same job. The two strings are separated by a space, which `findstr` reads as "either of them":
+
+    ```bat
+    > findstr /n /l "print( input(" tictactoe\*.py
     ```
 
    The rules module must not appear in the output. The command-line module will.
