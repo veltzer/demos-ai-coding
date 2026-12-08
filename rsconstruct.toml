@@ -13,7 +13,8 @@ src_dirs = ["examples", "exercises", "kiro", "live-demos/agents"]
 src_files = ["CLAUDE.md", "README.md"]
 
 [processor.checker.zspell]
-src_dirs = "${doc_dirs}"
+src_dirs = ["examples", "exercises", "kiro", "live-demos/agents"]
+src_files = ["CLAUDE.md", "README.md"]
 
 # ─── python ──────────────────────────────────────────────────────────────────
 
